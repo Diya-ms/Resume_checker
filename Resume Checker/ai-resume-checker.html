@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI Resume Checker — Optimize Your Resume with AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --blue-50:  #EFF6FF;
+    --blue-100: #DBEAFE;
+    --blue-200: #BFDBFE;
+    --blue-400: #60A5FA;
+    --blue-500: #3B82F6;
+    --blue-600: #2563EB;
+    --blue-700: #1D4ED8;
+    --blue-800: #1E40AF;
+    --blue-900: #1E3A8A;
+
+    --purple-50:  #FAF5FF;
+    --purple-100: #F3E8FF;
+    --purple-200: #E9D5FF;
+    --purple-400: #C084FC;
+    --purple-500: #A855F7;
+    --purple-600: #9333EA;
+    --purple-700: #7C3AED;
+    --purple-800: #6B21A8;
+
+    --gray-50:  #F9FAFB;
+    --gray-100: #F3F4F6;
+    --gray-200: #E5E7EB;
+    --gray-300: #D1D5DB;
+    --gray-400: #9CA3AF;
+    --gray-500: #6B7280;
+    --gray-600: #4B5563;
+    --gray-700: #374151;
+    --gray-800: #1F2937;
+    --gray-900: #111827;
+
+    --white: #ffffff;
+    --font-display: 'Sora', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 24px;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,.07), 0 1px 2px rgba(0,0,0,.05);
+    --shadow-md: 0 4px 16px rgba(0,0,0,.08);
+    --shadow-lg: 0 10px 40px rgba(0,0,0,.10);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    color: var(--gray-800);
+    background: var(--white);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(255,255,255,.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--gray-200);
+    padding: 0 2rem;
+  }
+  .nav-inner {
+    max-width: 1160px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+  }
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 1.2rem; font-weight: 700;
+    color: var(--blue-700);
+    text-decoration: none;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .nav-logo .logo-dot {
+    width: 28px; height: 28px;
+    background: linear-gradient(135deg, var(--blue-600), var(--purple-600));
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-size: 14px;
+  }
+  .nav-links {
+    display: flex; align-items: center; gap: 2rem;
+    list-style: none;
+  }
+  .nav-links a {
+    text-decoration: none; font-size: .9rem; font-weight: 500;
+    color: var(--gray-600); transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--blue-600); }
+  .nav-cta {
+    background: var(--blue-600); color: white !important;
+    padding: .45rem 1.1rem; border-radius: var(--radius-sm);
+    font-size: .88rem !important;
+    transition: background .2s !important;
+  }
+  .nav-cta:hover { background: var(--blue-700) !important; color: white !important; }
+  .hamburger { display: none; background: none; border: none; cursor: pointer; padding: 4px; }
+  .hamburger span { display: block; width: 22px; height: 2px; background: var(--gray-700); margin: 5px 0; border-radius: 2px; transition: .3s; }
+
+  /* ── SECTIONS ── */
+  section { padding: 5rem 2rem; }
+  .container { max-width: 1160px; margin: 0 auto; }
+  .section-label {
+    display: inline-block; font-size: .78rem; font-weight: 600; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--blue-600);
+    background: var(--blue-50); padding: .3rem .9rem;
+    border-radius: 100px; margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+    font-weight: 700; color: var(--gray-900); line-height: 1.25;
+    margin-bottom: .75rem;
+  }
+  .section-sub {
+    font-size: 1.05rem; color: var(--gray-500); max-width: 540px;
+    line-height: 1.7;
+  }
+  .section-header { text-align: center; margin-bottom: 3.5rem; }
+  .section-header .section-sub { margin: 0 auto; }
+
+  /* ── HERO ── */
+  #hero {
+    padding: 6rem 2rem 4rem;
+    background: linear-gradient(160deg, #EFF6FF 0%, #FAF5FF 50%, #F0F9FF 100%);
+    overflow: hidden; position: relative;
+  }
+  #hero::before {
+    content: '';
+    position: absolute; top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(99,102,241,.08) 0%, transparent 70%);
+    border-radius: 50%; pointer-events: none;
+  }
+  .hero-inner {
+    max-width: 1160px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: white; border: 1px solid var(--blue-200);
+    padding: .35rem .9rem; border-radius: 100px;
+    font-size: .82rem; font-weight: 600; color: var(--blue-700);
+    margin-bottom: 1.5rem;
+  }
+  .hero-badge .dot { width: 7px; height: 7px; background: #10B981; border-radius: 50%; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{ opacity:1; } 50%{ opacity:.4; } }
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.2rem, 5vw, 3.2rem);
+    font-weight: 800; line-height: 1.15;
+    color: var(--gray-900); margin-bottom: 1.25rem;
+  }
+  .hero-title span {
+    background: linear-gradient(120deg, var(--blue-600), var(--purple-600));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+  .hero-sub { font-size: 1.1rem; color: var(--gray-500); margin-bottom: 2rem; line-height: 1.75; max-width: 480px; }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--blue-600), var(--blue-700));
+    color: white; padding: .75rem 1.75rem;
+    border-radius: var(--radius-sm); font-weight: 600; font-size: .95rem;
+    border: none; cursor: pointer; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 8px;
+    transition: transform .15s, box-shadow .15s;
+    box-shadow: 0 4px 14px rgba(37,99,235,.35);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(37,99,235,.4); }
+  .btn-secondary {
+    background: white; color: var(--blue-700);
+    padding: .75rem 1.75rem; border-radius: var(--radius-sm);
+    font-weight: 600; font-size: .95rem;
+    border: 1.5px solid var(--blue-200); cursor: pointer; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 8px;
+    transition: border-color .2s, background .2s;
+  }
+  .btn-secondary:hover { border-color: var(--blue-400); background: var(--blue-50); }
+  .hero-stats {
+    display: flex; gap: 2rem; margin-top: 2.5rem; flex-wrap: wrap;
+  }
+  .hero-stat { padding: 20px;
+    border-radius: 10px; }
+  .hero-stat .num {
+    font-family: var(--font-display);
+    font-size: 1.7rem; font-weight: 700; color: var(--gray-900);
+  }
+  .hero-stat .lbl { font-size: .8rem; color: var(--gray-500); }
+
+  /* hero card */
+  .hero-card {
+    background: white; border-radius: var(--radius-xl);
+    border: 1px solid var(--gray-200);
+    padding: 1.75rem;
+    box-shadow: var(--shadow-lg);
+    position: relative;
+  }
+  .hero-card-title {
+    font-weight: 600; font-size: .9rem; color: var(--gray-700);
+    margin-bottom: 1.25rem; display: flex; align-items: center; gap: 8px;
+  }
+  .hero-card-title svg { width: 18px; height: 18px; }
+  .score-ring-wrap { display: flex; justify-content: center; margin-bottom: 1.5rem; }
+  .score-ring { position: relative; width: 110px; height: 110px; }
+  .score-ring svg { width: 110px; height: 110px; transform: rotate(-90deg); }
+  .score-ring .circle-bg { fill: none; stroke: var(--gray-100); stroke-width: 10; }
+  .score-ring .circle-fill { fill: none; stroke: url(#scoreGrad); stroke-width: 10; stroke-linecap: round; stroke-dasharray: 283; stroke-dashoffset: 71; }
+  .score-ring .score-label {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    transform: none;
+  }
+  .score-ring .score-num { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; color: var(--gray-900); }
+  .score-ring .score-sub { font-size: .65rem; color: var(--gray-400); font-weight: 500; }
+  .metric-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: .6rem 0; border-bottom: 1px solid var(--gray-100);
+    font-size: .85rem;
+  }
+  .metric-row:last-child { border-bottom: none; }
+  .metric-name { color: var(--gray-600); font-weight: 500; display: flex; align-items: center; gap: 6px; }
+  .metric-bar-wrap { flex: 1; margin: 0 12px; height: 5px; background: var(--gray-100); border-radius: 99px; overflow: hidden; }
+  .metric-bar { height: 100%; border-radius: 99px; }
+  .bar-blue { background: linear-gradient(90deg, var(--blue-500), var(--blue-400)); }
+  .bar-purple { background: linear-gradient(90deg, var(--purple-600), var(--purple-400)); }
+  .bar-green { background: linear-gradient(90deg, #10B981, #34D399); }
+  .bar-amber { background: linear-gradient(90deg, #F59E0B, #FCD34D); }
+  .metric-pct { font-weight: 600; color: var(--gray-800); font-size: .83rem; min-width: 36px; text-align: right; }
+
+  /* floating badges */
+  .float-badge {
+    position: absolute; background: white;
+    border: 1px solid var(--gray-200); border-radius: var(--radius-md);
+    padding: .55rem .9rem; font-size: .78rem; font-weight: 600;
+    display: flex; align-items: center; gap: 7px;
+    box-shadow: var(--shadow-md);
+    animation: float 3s ease-in-out infinite;
+  }
+  .float-badge.b1 { top: -16px; right: -12px; animation-delay: 0s; }
+  .float-badge.b2 { bottom: 60px; left: -20px; animation-delay: 1.5s; }
+  @keyframes float { 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-6px); } }
+  .badge-dot { width: 8px; height: 8px; border-radius: 50%; }
+  .bg-green { background: #10B981; }
+  .bg-purple { background: var(--purple-500); }
+
+  /* ── FEATURES ── */
+  #features { background: var(--white); }
+  .features-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;
+  }
+  .feature-card {
+    background: var(--gray-50); border: 1px solid var(--gray-200);
+    border-radius: var(--radius-lg); padding: 1.75rem;
+    transition: box-shadow .2s, transform .2s, border-color .2s;
+    position: relative; overflow: hidden;
+  }
+  .feature-card::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, transparent 60%, rgba(59,130,246,.03));
+    pointer-events: none;
+  }
+  .feature-card:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); border-color: var(--blue-200); }
+  .feature-icon {
+    width: 48px; height: 48px; border-radius: var(--radius-sm);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; margin-bottom: 1rem;
+  }
+  .fi-blue   { background: var(--blue-50);   color: var(--blue-600); }
+  .fi-purple { background: var(--purple-100); color: var(--purple-700); }
+  .fi-green  { background: #ECFDF5; color: #059669; }
+  .fi-amber  { background: #FFFBEB; color: #D97706; }
+  .fi-red    { background: #FEF2F2; color: #DC2626; }
+  .fi-teal   { background: #F0FDFA; color: #0D9488; }
+  .feature-title { font-weight: 600; font-size: 1rem; color: var(--gray-900); margin-bottom: .5rem; }
+  .feature-desc { font-size: .9rem; color: var(--gray-500); line-height: 1.65; }
+
+  /* ── HOW IT WORKS ── */
+  #how { background: linear-gradient(160deg, #F0F9FF 0%, #FAF5FF 100%); }
+  .steps-wrap {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
+    position: relative;
+  }
+  .steps-wrap::before {
+    content: ''; position: absolute;
+    top: 36px; left: calc(12.5% + 24px); right: calc(12.5% + 24px);
+    height: 2px;
+    background: repeating-linear-gradient(90deg, var(--blue-200) 0 12px, transparent 12px 20px);
+  }
+  .step {
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+    padding: 0 1rem;
+  }
+  .step-num {
+    width: 72px; height: 72px;
+    background: white; border: 2px solid var(--blue-200);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-display); font-size: 1.5rem; font-weight: 700;
+    color: var(--blue-600); margin-bottom: 1.25rem;
+    position: relative; z-index: 1;
+    box-shadow: 0 0 0 6px var(--blue-50);
+  }
+  .step-title { font-weight: 600; font-size: 1rem; color: var(--gray-900); margin-bottom: .5rem; }
+  .step-desc { font-size: .88rem; color: var(--gray-500); line-height: 1.6; }
+
+  /* ── BENEFITS ── */
+  #benefits { background: var(--white); }
+  .benefits-inner {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+  }
+  .benefits-visual {
+    background: linear-gradient(135deg, var(--blue-600), var(--purple-600));
+    border-radius: var(--radius-xl); padding: 2.5rem;
+    color: white; position: relative; overflow: hidden;
+  }
+  .benefits-visual::before {
+    content: ''; position: absolute; top: -60px; right: -60px;
+    width: 200px; height: 200px; border-radius: 50%;
+    background: rgba(255,255,255,.08);
+  }
+  .bv-stat {
+    background: rgba(255,255,255,.15); border-radius: var(--radius-md);
+    padding: 1.25rem; margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .bv-stat:last-child { margin-bottom: 0; }
+  .bv-num { font-family: var(--font-display); font-size: 2rem; font-weight: 700; line-height: 1; }
+  .bv-lbl { font-size: .85rem; opacity: .85; margin-top: 3px; }
+  .bv-icon { font-size: 1.8rem; }
+  .benefit-list { list-style: none; display: flex; flex-direction: column; gap: 1.25rem; }
+  .benefit-item { display: flex; gap: 1rem; align-items: flex-start; }
+  .benefit-check {
+    width: 28px; height: 28px; min-width: 28px;
+    background: var(--blue-600); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-size: .8rem; margin-top: 2px;
+  }
+  .benefit-text strong { display: block; font-weight: 600; color: var(--gray-900); margin-bottom: 2px; }
+  .benefit-text span { font-size: .9rem; color: var(--gray-500); }
+
+  /* ── DASHBOARD ── */
+  #dashboard { background: var(--gray-50); }
+  .dash-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 2rem; }
+  .dash-scores { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .score-card {
+    background: white; border: 1px solid var(--gray-200);
+    border-radius: var(--radius-lg); padding: 1.5rem;
+    text-align: center;
+  }
+  .sc-ring { position: relative; width: 80px; height: 80px; margin: 0 auto 1rem; }
+  .sc-ring svg { width: 80px; height: 80px; transform: rotate(-90deg); }
+  .sc-ring .cr-bg { fill: none; stroke: var(--gray-100); stroke-width: 8; }
+  .sc-ring .cr-fg { fill: none; stroke-width: 8; stroke-linecap: round; stroke-dasharray: 204; }
+  .sc-label { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .sc-num { font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; line-height: 1; }
+  .sc-name { font-size: .78rem; color: var(--gray-500); font-weight: 500; margin-top: 4px; }
+  .dash-right { background: white; border: 1px solid var(--gray-200); border-radius: var(--radius-lg); padding: 1.75rem; }
+  .dash-right h3 { font-weight: 600; font-size: 1rem; color: var(--gray-900); margin-bottom: 1.25rem; }
+  .analysis-item { margin-bottom: 1.25rem; }
+  .ai-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: .4rem; font-size: .88rem; }
+  .ai-name { font-weight: 500; color: var(--gray-700); }
+  .ai-pct { font-weight: 600; color: var(--gray-900); }
+  .ai-track { height: 8px; background: var(--gray-100); border-radius: 99px; overflow: hidden; }
+  .ai-fill { height: 100%; border-radius: 99px; transition: width 1s; }
+  .fill-blue   { background: linear-gradient(90deg, var(--blue-600), var(--blue-400)); }
+  .fill-purple { background: linear-gradient(90deg, var(--purple-600), var(--purple-400)); }
+  .fill-green  { background: linear-gradient(90deg, #059669, #34D399); }
+  .fill-amber  { background: linear-gradient(90deg, #D97706, #FCD34D); }
+  .keyword-cloud { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+  .kw { padding: .3rem .75rem; border-radius: 100px; font-size: .78rem; font-weight: 500; }
+  .kw-match { background: var(--blue-50); color: var(--blue-700); border: 1px solid var(--blue-200); }
+  .kw-miss  { background: var(--gray-100); color: var(--gray-500); border: 1px solid var(--gray-200); text-decoration: line-through; }
+
+  /* ── TESTIMONIALS ── */
+  #testimonials { background: white; }
+  .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .testi-card {
+    background: var(--gray-50); border: 1px solid var(--gray-200);
+    border-radius: var(--radius-lg); padding: 1.75rem;
+    position: relative;
+  }
+  .testi-quote { font-size: 2.5rem; color: var(--blue-200); line-height: 1; margin-bottom: .75rem; font-family: Georgia, serif; }
+  .testi-text { font-size: .92rem; color: var(--gray-600); line-height: 1.7; margin-bottom: 1.25rem; }
+  .testi-author { display: flex; align-items: center; gap: .75rem; }
+  .testi-avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: .85rem; color: white;
+  }
+  .av-blue   { background: var(--blue-600); }
+  .av-purple { background: var(--purple-600); }
+  .av-green  { background: #059669; }
+  .testi-name { font-weight: 600; font-size: .9rem; color: var(--gray-900); }
+  .testi-role { font-size: .78rem; color: var(--gray-400); }
+  .stars { color: #F59E0B; font-size: .85rem; margin-bottom: .75rem; letter-spacing: 2px; }
+
+  /* ── PRICING ── */
+  #pricing { background: linear-gradient(160deg, var(--blue-50) 0%, var(--purple-50) 100%); }
+  .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .price-card {
+    background: white; border: 1px solid var(--gray-200);
+    border-radius: var(--radius-xl); padding: 2rem;
+    transition: box-shadow .2s, transform .2s;
+  }
+  .price-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-4px); }
+  .price-card.featured {
+    border: 2px solid var(--blue-600);
+    position: relative;
+  }
+  .popular-badge {
+    position: absolute; top: -13px; left: 50%; transform: translateX(-50%);
+    background: linear-gradient(135deg, var(--blue-600), var(--purple-600));
+    color: white; font-size: .72rem; font-weight: 700; letter-spacing: .05em;
+    padding: .3rem 1rem; border-radius: 100px; white-space: nowrap;
+  }
+  .plan-name { font-weight: 700; font-size: 1.1rem; color: var(--gray-900); margin-bottom: .5rem; }
+  .plan-price {
+    font-family: var(--font-display);
+    font-size: 2.5rem; font-weight: 800; color: var(--gray-900);
+    margin-bottom: .25rem; line-height: 1;
+  }
+  .plan-price span { font-size: 1rem; font-weight: 400; color: var(--gray-400); }
+  .plan-desc { font-size: .88rem; color: var(--gray-400); margin-bottom: 1.5rem; }
+  .plan-divider { border: none; border-top: 1px solid var(--gray-100); margin: 1.25rem 0; }
+  .plan-features { list-style: none; display: flex; flex-direction: column; gap: .75rem; margin-bottom: 1.75rem; }
+  .plan-features li { display: flex; align-items: center; gap: .65rem; font-size: .88rem; color: var(--gray-600); }
+  .plan-features li .ck { color: #10B981; font-size: .9rem; }
+  .plan-features li .no { color: var(--gray-300); font-size: .9rem; }
+  .btn-plan {
+    width: 100%; padding: .7rem; border-radius: var(--radius-sm);
+    font-weight: 600; font-size: .9rem; cursor: pointer; border: none; transition: .2s;
+    text-align: center;
+  }
+  .btn-plan-outline {
+    background: white; color: var(--blue-700);
+    border: 1.5px solid var(--blue-200);
+  }
+  .btn-plan-outline:hover { background: var(--blue-50); }
+  .btn-plan-fill {
+    background: linear-gradient(135deg, var(--blue-600), var(--blue-700));
+    color: white;
+    box-shadow: 0 4px 12px rgba(37,99,235,.3);
+  }
+  .btn-plan-fill:hover { box-shadow: 0 6px 16px rgba(37,99,235,.4); transform: translateY(-1px); }
+
+  /* ── FAQ ── */
+  #faq { background: white; }
+  .faq-list { max-width: 740px; margin: 0 auto; display: flex; flex-direction: column; gap: 1rem; }
+  .faq-item { border: 1px solid var(--gray-200); border-radius: var(--radius-md); overflow: hidden; }
+  .faq-q {
+    width: 100%; background: none; border: none; cursor: pointer;
+    padding: 1.2rem 1.5rem; display: flex; justify-content: space-between; align-items: center;
+    text-align: left; font-size: .95rem; font-weight: 600; color: var(--gray-800);
+    transition: background .2s;
+  }
+  .faq-q:hover { background: var(--gray-50); }
+  .faq-icon { font-size: 1.2rem; color: var(--blue-500); transition: transform .3s; }
+  .faq-item.open .faq-icon { transform: rotate(45deg); }
+  .faq-a {
+    max-height: 0; overflow: hidden;
+    transition: max-height .35s ease, padding .35s;
+    font-size: .9rem; color: var(--gray-500); line-height: 1.7;
+    padding: 0 1.5rem;
+  }
+  .faq-item.open .faq-a { max-height: 200px; padding: 0 1.5rem 1.2rem; }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--gray-50); }
+  .contact-inner { display: grid; grid-template-columns: 1fr 1.2fr; gap: 4rem; }
+  .contact-info { padding: 20px;
+    border-radius: 10px; }
+  .contact-info h2 { font-family: var(--font-display); font-size: 1.9rem; font-weight: 700; margin-bottom: 1rem; color: var(--gray-900); }
+  .contact-info p { font-size: .95rem; color: var(--gray-500); line-height: 1.7; margin-bottom: 2rem; }
+  .contact-detail { display: flex; align-items: center; gap: .75rem; margin-bottom: 1rem; font-size: .9rem; color: var(--gray-600); }
+  .contact-detail .cd-icon {
+    width: 36px; height: 36px; background: var(--blue-50);
+    border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center;
+    color: var(--blue-600); font-size: .95rem; flex-shrink: 0;
+  }
+  .social-links { display: flex; gap: .75rem; margin-top: 2rem; }
+  .social-btn {
+    width: 40px; height: 40px; border-radius: var(--radius-sm);
+    background: var(--gray-100); display: flex; align-items: center; justify-content: center;
+    color: var(--gray-600); font-size: 1rem; text-decoration: none;
+    transition: background .2s, color .2s;
+  }
+  .social-btn:hover { background: var(--blue-100); color: var(--blue-700); }
+  .contact-form { background: white; border: 1px solid var(--gray-200); border-radius: var(--radius-xl); padding: 2rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+  .form-group { margin-bottom: 1rem; }
+  .form-group label { display: block; font-size: .85rem; font-weight: 500; color: var(--gray-700); margin-bottom: .4rem; }
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    width: 100%; padding: .65rem .9rem;
+    border: 1px solid var(--gray-200); border-radius: var(--radius-sm);
+    font-family: var(--font-body); font-size: .9rem; color: var(--gray-800);
+    transition: border-color .2s, box-shadow .2s; outline: none;
+    background: var(--gray-50);
+  }
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus {
+    border-color: var(--blue-400); box-shadow: 0 0 0 3px rgba(59,130,246,.12);
+    background: white;
+  }
+  .form-group textarea { resize: vertical; min-height: 110px; }
+  .btn-submit {
+    width: 100%; padding: .85rem;
+    background: linear-gradient(135deg, var(--blue-600), var(--blue-700));
+    color: white; border: none; border-radius: var(--radius-sm);
+    font-weight: 600; font-size: .95rem; cursor: pointer;
+    transition: box-shadow .2s, transform .2s;
+    box-shadow: 0 4px 14px rgba(37,99,235,.3);
+  }
+  .btn-submit:hover { box-shadow: 0 6px 20px rgba(37,99,235,.4); transform: translateY(-1px); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--gray-900); color: var(--gray-300);
+    padding: 4rem 2rem 2rem;
+  }
+  .footer-inner { max-width: 1160px; margin: 0 auto; }
+  .footer-top { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+  .footer-brand p { font-size: .88rem; color: var(--gray-400); line-height: 1.7; margin-top: .75rem; }
+  .footer-brand .nav-logo { color: white; }
+  .footer-col h4 { font-weight: 600; font-size: .9rem; color: white; margin-bottom: 1rem; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: .6rem; }
+  .footer-col ul a { text-decoration: none; color: var(--gray-400); font-size: .88rem; transition: color .2s; }
+  .footer-col ul a:hover { color: var(--blue-400); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,.08);
+    padding-top: 1.5rem;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: .82rem; color: var(--gray-500);
+    flex-wrap: wrap; gap: .75rem;
+  }
+
+  /* ── MOBILE ── */
+  @media (max-width: 900px) {
+    .nav-links { display: none; }
+    .nav-links.open { display: flex; flex-direction: column; position: absolute; top: 64px; left: 0; right: 0; background: white; border-bottom: 1px solid var(--gray-200); padding: 1.5rem 2rem; gap: 1.25rem; }
+    .hamburger { display: block; }
+    nav { position: relative; }
+    .hero-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+    .steps-wrap { grid-template-columns: 1fr 1fr; }
+    .steps-wrap::before { display: none; }
+    .benefits-inner { grid-template-columns: 1fr; }
+    .dash-grid { grid-template-columns: 1fr; }
+    .testi-grid { grid-template-columns: 1fr; }
+    .pricing-grid { grid-template-columns: 1fr; }
+    .contact-inner { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 580px) {
+    section { padding: 3.5rem 1.25rem; }
+    .steps-wrap { grid-template-columns: 1fr; }
+    .dash-scores { grid-template-columns: 1fr 1fr; }
+    .footer-top { grid-template-columns: 1fr; }
+    .hero-stats { gap: 1.25rem; }
+  }
+
+  /* ── ANIMATIONS ── */
+  @media (prefers-reduced-motion: no-preference) {
+    .fade-up {
+      opacity: 0; transform: translateY(24px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+    .fade-up.visible { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <div class="logo-dot">✦</div>
+      ResumeAI
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#features">Features</a></li>
+      <li><a href="#how">How It Works</a></li>
+      <li><a href="#dashboard">Results</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact" class="nav-cta">Get Started</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-inner">
+    <div class="hero-content fade-up">
+      <div class="hero-badge">
+        <div class="dot"></div>
+        AI-Powered Resume Analysis
+      </div>
+      <h1 class="hero-title">
+        Optimize Your Resume<br/>with <span>AI</span>
+      </h1>
+      <p class="hero-sub">Get instant ATS analysis, keyword suggestions, and professional feedback — in seconds, not hours.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">
+          ↑ Upload Resume
+        </a>
+        <a href="#dashboard" class="btn-secondary">
+          ▶ Try Demo
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="num">98%</div>
+          <div class="lbl">ATS Pass Rate</div>
+        </div>
+        <div class="hero-stat">
+          <div class="num">50K+</div>
+          <div class="lbl">Resumes Checked</div>
+        </div>
+        <div class="hero-stat">
+          <div class="num">3×</div>
+          <div class="lbl">More Interviews</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hero Card -->
+    <div style="position:relative;" class="fade-up" style="animation-delay:.2s">
+      <div class="hero-card">
+        <div class="hero-card-title">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="color:var(--blue-600)"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          Resume Score Report
+        </div>
+        <div class="score-ring-wrap">
+          <div class="score-ring">
+            <svg viewBox="0 0 100 100">
+              <defs>
+                <linearGradient id="scoreGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#2563EB"/>
+                  <stop offset="100%" stop-color="#9333EA"/>
+                </linearGradient>
+              </defs>
+              <circle class="circle-bg" cx="50" cy="50" r="45"/>
+              <circle class="circle-fill" cx="50" cy="50" r="45"/>
+            </svg>
+            <div class="score-label">
+              <span class="score-num">75</span>
+              <span class="score-sub">ATS SCORE</span>
+            </div>
+          </div>
+        </div>
+        <div class="metric-row">
+          <span class="metric-name">🔑 Keywords</span>
+          <div class="metric-bar-wrap"><div class="metric-bar bar-blue" style="width:82%"></div></div>
+          <span class="metric-pct">82%</span>
+        </div>
+        <div class="metric-row">
+          <span class="metric-name">📐 Formatting</span>
+          <div class="metric-bar-wrap"><div class="metric-bar bar-purple" style="width:91%"></div></div>
+          <span class="metric-pct">91%</span>
+        </div>
+        <div class="metric-row">
+          <span class="metric-name">✍️ Grammar</span>
+          <div class="metric-bar-wrap"><div class="metric-bar bar-green" style="width:96%"></div></div>
+          <span class="metric-pct">96%</span>
+        </div>
+        <div class="metric-row">
+          <span class="metric-name">🎯 Match</span>
+          <div class="metric-bar-wrap"><div class="metric-bar bar-amber" style="width:67%"></div></div>
+          <span class="metric-pct">67%</span>
+        </div>
+      </div>
+      <!-- floating badges -->
+      <div class="float-badge b1">
+        <div class="badge-dot bg-green"></div>
+        ATS Compatible ✓
+      </div>
+      <div class="float-badge b2">
+        <div class="badge-dot bg-purple"></div>
+        12 Keywords Added
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="container">
+    <div class="section-header fade-up">
+      <div class="section-label">Features</div>
+      <h2 class="section-title">Everything your resume needs</h2>
+      <p class="section-sub">Comprehensive AI-driven analysis that covers every aspect recruiters and ATS systems evaluate.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card fade-up">
+        <div class="feature-icon fi-blue">📊</div>
+        <h3 class="feature-title">ATS Score Analysis</h3>
+        <p class="feature-desc">Get a real-time compatibility score against top ATS platforms like Workday, Taleo, and Greenhouse. Know exactly where you stand before applying.</p>
+      </div>
+      <div class="feature-card fade-up">
+        <div class="feature-icon fi-purple">🔑</div>
+        <h3 class="feature-title">Keyword Matching</h3>
+        <p class="feature-desc">AI scans job descriptions and highlights missing high-impact keywords. See which terms boost your match rate the most for each role.</p>
+      </div>
+      <div class="feature-card fade-up">
+        <div class="feature-icon fi-green">✅</div>
+        <h3 class="feature-title">Grammar & Spelling Check</h3>
+        <p class="feature-desc">Advanced NLP detects grammar errors, awkward phrasing, and weak action verbs — and suggests stronger alternatives automatically.</p>
+      </div>
+      <div class="feature-card fade-up">
+        <div class="feature-icon fi-amber">📐</div>
+        <h3 class="feature-title">Resume Formatting Review</h3>
+        <p class="feature-desc">Checks section order, bullet length, font consistency, whitespace, and layout against proven recruiter-preferred templates.</p>
+      </div>
+      <div class="feature-card fade-up">
+        <div class="feature-icon fi-red">🎯</div>
+        <h3 class="feature-title">Job-Specific Recommendations</h3>
+        <p class="feature-desc">Paste any job description and receive tailored suggestions to align your resume precisely with that role's requirements.</p>
+      </div>
+      <div class="feature-card fade-up">
+        <div class="feature-icon fi-teal">⬇️</div>
+        <h3 class="feature-title">Download Improved Resume</h3>
+        <p class="feature-desc">Accept AI suggestions and download a polished, ATS-ready resume in PDF or DOCX format — ready to send immediately.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="container">
+    <div class="section-header fade-up">
+      <div class="section-label">How It Works</div>
+      <h2 class="section-title">From upload to offer in 4 steps</h2>
+      <p class="section-sub">Our AI processes your resume in under 30 seconds and delivers actionable, recruiter-tested feedback.</p>
+    </div>
+    <div class="steps-wrap fade-up">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h3 class="step-title">Upload Resume</h3>
+        <p class="step-desc">Drag and drop your PDF or DOCX. We accept all common formats and parse them automatically.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h3 class="step-title">AI Analysis</h3>
+        <p class="step-desc">Our model checks ATS compatibility, keyword density, grammar, formatting, and job-role alignment.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h3 class="step-title">Get Detailed Report</h3>
+        <p class="step-desc">Receive a scored report with specific, prioritized suggestions ranked by impact on your application success.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <h3 class="step-title">Improve & Download</h3>
+        <p class="step-desc">Apply fixes in one click or manually, then download your optimized resume — job-ready and ATS-proof.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section id="benefits">
+  <div class="container">
+    <div class="benefits-inner">
+      <div class="benefits-visual fade-up">
+        <div style="font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; margin-bottom: 1.5rem; position: relative; z-index: 1;">Real results from real users</div>
+        <div class="bv-stat" style="position:relative; z-index:1;">
+          <div class="bv-icon">📈</div>
+          <div><div class="bv-num">3.2×</div><div class="bv-lbl">Average increase in interview callbacks</div></div>
+        </div>
+        <div class="bv-stat" style="position:relative; z-index:1;">
+          <div class="bv-icon">⚡</div>
+          <div><div class="bv-num">28 sec</div><div class="bv-lbl">Average time to get a full report</div></div>
+        </div>
+        <div class="bv-stat" style="position:relative; z-index:1;">
+          <div class="bv-icon">🏆</div>
+          <div><div class="bv-num">92%</div><div class="bv-lbl">Of users improved their ATS score on first try</div></div>
+        </div>
+      </div>
+      <div class="fade-up">
+        <div class="section-label">Benefits</div>
+        <h2 class="section-title">Why your resume needs AI optimization</h2>
+        <p class="section-sub" style="margin-bottom: 2rem;">75% of resumes never reach a human. Our AI ensures yours makes it through every filter.</p>
+        <ul class="benefit-list">
+          <li class="benefit-item">
+            <div class="benefit-check">✓</div>
+            <div class="benefit-text">
+              <strong>Increase interview chances</strong>
+              <span>Resumes optimized with ResumeAI receive 3× more recruiter responses on average.</span>
+            </div>
+          </li>
+          <li class="benefit-item">
+            <div class="benefit-check">✓</div>
+            <div class="benefit-text">
+              <strong>Improve ATS compatibility</strong>
+              <span>Pass Workday, Taleo, iCIMS, and Greenhouse automated filters with confidence.</span>
+            </div>
+          </li>
+          <li class="benefit-item">
+            <div class="benefit-check">✓</div>
+            <div class="benefit-text">
+              <strong>Save time with automated feedback</strong>
+              <span>What a career coach would take an hour to review, our AI completes in 28 seconds.</span>
+            </div>
+          </li>
+          <li class="benefit-item">
+            <div class="benefit-check">✓</div>
+            <div class="benefit-text">
+              <strong>Professional resume optimization</strong>
+              <span>Trained on 500,000+ successful resumes across 120 industries and 200 job titles.</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DASHBOARD -->
+<section id="dashboard">
+  <div class="container">
+    <div class="section-header fade-up">
+      <div class="section-label">Sample Report</div>
+      <h2 class="section-title">Your resume score dashboard</h2>
+      <p class="section-sub">Here's what a full analysis looks like — precise, visual, and immediately actionable.</p>
+    </div>
+    <div class="dash-grid fade-up">
+      <div>
+        <div class="dash-scores">
+          <!-- ATS -->
+          <div class="score-card">
+            <div class="sc-ring">
+              <svg viewBox="0 0 70 70">
+                <circle class="cr-bg" cx="35" cy="35" r="30"/>
+                <circle class="cr-fg" cx="35" cy="35" r="30" stroke="url(#g1)" stroke-dashoffset="50"/>
+                <defs>
+                  <linearGradient id="g1" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#2563EB"/><stop offset="100%" stop-color="#60A5FA"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+              <div class="sc-label">
+                <div class="sc-num" style="color:var(--blue-700)">75</div>
+              </div>
+            </div>
+            <div class="sc-name">ATS Score</div>
+          </div>
+          <!-- Keyword -->
+          <div class="score-card">
+            <div class="sc-ring">
+              <svg viewBox="0 0 70 70">
+                <circle class="cr-bg" cx="35" cy="35" r="30"/>
+                <circle class="cr-fg" cx="35" cy="35" r="30" stroke="#9333EA" stroke-dashoffset="37"/>
+              </svg>
+              <div class="sc-label">
+                <div class="sc-num" style="color:var(--purple-700)">82%</div>
+              </div>
+            </div>
+            <div class="sc-name">Keyword Match</div>
+          </div>
+          <!-- Format -->
+          <div class="score-card">
+            <div class="sc-ring">
+              <svg viewBox="0 0 70 70">
+                <circle class="cr-bg" cx="35" cy="35" r="30"/>
+                <circle class="cr-fg" cx="35" cy="35" r="30" stroke="#059669" stroke-dashoffset="19"/>
+              </svg>
+              <div class="sc-label">
+                <div class="sc-num" style="color:#059669">91%</div>
+              </div>
+            </div>
+            <div class="sc-name">Formatting</div>
+          </div>
+          <!-- Grammar -->
+          <div class="score-card">
+            <div class="sc-ring">
+              <svg viewBox="0 0 70 70">
+                <circle class="cr-bg" cx="35" cy="35" r="30"/>
+                <circle class="cr-fg" cx="35" cy="35" r="30" stroke="#D97706" stroke-dashoffset="9"/>
+              </svg>
+              <div class="sc-label">
+                <div class="sc-num" style="color:#B45309">96%</div>
+              </div>
+            </div>
+            <div class="sc-name">Grammar</div>
+          </div>
+        </div>
+
+        <!-- Keyword cloud -->
+        <div style="background:white; border:1px solid var(--gray-200); border-radius:var(--radius-lg); padding:1.5rem; margin-top:1rem;">
+          <div style="font-weight:600; font-size:.9rem; color:var(--gray-800); margin-bottom:.75rem;">🔑 Keyword Analysis</div>
+          <div class="keyword-cloud">
+            <span class="kw kw-match">Python</span>
+            <span class="kw kw-match">Machine Learning</span>
+            <span class="kw kw-match">REST APIs</span>
+            <span class="kw kw-match">Agile</span>
+            <span class="kw kw-match">React</span>
+            <span class="kw kw-miss">Kubernetes</span>
+            <span class="kw kw-miss">CI/CD</span>
+            <span class="kw kw-match">SQL</span>
+            <span class="kw kw-miss">Docker</span>
+            <span class="kw kw-match">Git</span>
+          </div>
+          <div style="font-size:.78rem; color:var(--gray-400); margin-top:.75rem;">✅ Matched &nbsp;·&nbsp; <span style="text-decoration:line-through">Missing</span></div>
+        </div>
+      </div>
+
+      <div class="dash-right">
+        <h3>Detailed breakdown</h3>
+        <div class="analysis-item">
+          <div class="ai-header"><span class="ai-name">Experience relevance</span><span class="ai-pct">88%</span></div>
+          <div class="ai-track"><div class="ai-fill fill-blue" style="width:88%"></div></div>
+        </div>
+        <div class="analysis-item">
+          <div class="ai-header"><span class="ai-name">Action verb strength</span><span class="ai-pct">74%</span></div>
+          <div class="ai-track"><div class="ai-fill fill-purple" style="width:74%"></div></div>
+        </div>
+        <div class="analysis-item">
+          <div class="ai-header"><span class="ai-name">Quantified achievements</span><span class="ai-pct">61%</span></div>
+          <div class="ai-track"><div class="ai-fill fill-amber" style="width:61%"></div></div>
+        </div>
+        <div class="analysis-item">
+          <div class="ai-header"><span class="ai-name">Section completeness</span><span class="ai-pct">95%</span></div>
+          <div class="ai-track"><div class="ai-fill fill-green" style="width:95%"></div></div>
+        </div>
+        <div class="analysis-item">
+          <div class="ai-header"><span class="ai-name">Skills alignment</span><span class="ai-pct">79%</span></div>
+          <div class="ai-track"><div class="ai-fill fill-blue" style="width:79%"></div></div>
+        </div>
+
+        <div style="border-top:1px solid var(--gray-100); margin-top:1.5rem; padding-top:1.5rem;">
+          <div style="font-weight:600; font-size:.9rem; color:var(--gray-800); margin-bottom:1rem;">💡 Top suggestions</div>
+          <div style="display:flex; flex-direction:column; gap:.75rem;">
+            <div style="display:flex; gap:.75rem; align-items:flex-start; font-size:.88rem;">
+              <span style="background:#FEF9C3; color:#854D0E; padding:.2rem .5rem; border-radius:4px; font-size:.72rem; font-weight:600; white-space:nowrap; margin-top:1px;">HIGH</span>
+              <span style="color:var(--gray-600);">Add Docker and Kubernetes to your skills section — both appear 5× in this job description.</span>
+            </div>
+            <div style="display:flex; gap:.75rem; align-items:flex-start; font-size:.88rem;">
+              <span style="background:#DCFCE7; color:#166534; padding:.2rem .5rem; border-radius:4px; font-size:.72rem; font-weight:600; white-space:nowrap; margin-top:1px;">MED</span>
+              <span style="color:var(--gray-600);">Replace "responsible for" with stronger action verbs like "led", "delivered", or "built".</span>
+            </div>
+            <div style="display:flex; gap:.75rem; align-items:flex-start; font-size:.88rem;">
+              <span style="background:#DCFCE7; color:#166534; padding:.2rem .5rem; border-radius:4px; font-size:.72rem; font-weight:600; white-space:nowrap; margin-top:1px;">MED</span>
+              <span style="color:var(--gray-600);">Quantify 3 more bullet points — e.g., "Reduced deployment time by 40%".</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="container">
+    <div class="section-header fade-up">
+      <div class="section-label">Testimonials</div>
+      <h2 class="section-title">What job seekers are saying</h2>
+      <p class="section-sub">From fresh graduates to senior professionals — ResumeAI helps every career stage.</p>
+    </div>
+    <div class="testi-grid fade-up">
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <div class="testi-quote">"</div>
+        <p class="testi-text">I'd been applying for 3 months with zero callbacks. After optimizing with ResumeAI, I had 4 interview requests within a week. The keyword suggestions were a game-changer.</p>
+        <div class="testi-author">
+          <div class="testi-avatar av-blue">SA</div>
+          <div>
+            <div class="testi-name">Sara Al-Mansouri</div>
+            <div class="testi-role">Recent CS Graduate · Landed at Google</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <div class="testi-quote">"</div>
+        <p class="testi-text">As a career changer from teaching to UX design, my resume language was all wrong. ResumeAI completely reframed my experience in terms hiring managers recognize.</p>
+        <div class="testi-author">
+          <div class="testi-avatar av-purple">MK</div>
+          <div>
+            <div class="testi-name">Mohamed K.</div>
+            <div class="testi-role">Career Changer · UX Designer at Spotify</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <div class="testi-quote">"</div>
+        <p class="testi-text">I'm a senior engineer with 12 years of experience but my resume was still getting filtered out by ATS. ResumeAI showed me exactly which sections were causing the issue.</p>
+        <div class="testi-author">
+          <div class="testi-avatar av-green">LR</div>
+          <div>
+            <div class="testi-name">Layla R.</div>
+            <div class="testi-role">Senior Engineer · Now at Amazon</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="container">
+    <div class="section-header fade-up">
+      <div class="section-label">Pricing</div>
+      <h2 class="section-title">Simple, transparent pricing</h2>
+      <p class="section-sub">Start free and upgrade when you're ready. No hidden fees, cancel anytime.</p>
+    </div>
+    <div class="pricing-grid fade-up">
+      <!-- Free -->
+      <div class="price-card">
+        <div class="plan-name">Free</div>
+        <div class="plan-price">$0 <span>/ month</span></div>
+        <div class="plan-desc">Perfect for a quick resume health check</div>
+        <hr class="plan-divider"/>
+        <ul class="plan-features">
+          <li><span class="ck">✓</span> 2 resume checks per month</li>
+          <li><span class="ck">✓</span> ATS score</li>
+          <li><span class="ck">✓</span> Basic keyword analysis</li>
+          <li><span class="no">✗</span> Grammar & spelling check</li>
+          <li><span class="no">✗</span> Job-specific recommendations</li>
+          <li><span class="no">✗</span> Download optimized resume</li>
+        </ul>
+        <button class="btn-plan btn-plan-outline">Get Started Free</button>
+      </div>
+      <!-- Pro -->
+      <div class="price-card featured">
+        <div class="popular-badge">Most Popular</div>
+        <div class="plan-name">Pro</div>
+        <div class="plan-price">$12 <span>/ month</span></div>
+        <div class="plan-desc">For active job seekers applying regularly</div>
+        <hr class="plan-divider"/>
+        <ul class="plan-features">
+          <li><span class="ck">✓</span> Unlimited resume checks</li>
+          <li><span class="ck">✓</span> Full ATS compatibility report</li>
+          <li><span class="ck">✓</span> Advanced keyword matching</li>
+          <li><span class="ck">✓</span> Grammar & spelling check</li>
+          <li><span class="ck">✓</span> Job-specific recommendations</li>
+          <li><span class="no">✗</span> LinkedIn profile optimization</li>
+        </ul>
+        <button class="btn-plan btn-plan-fill">Start Pro — $12/mo</button>
+      </div>
+      <!-- Premium -->
+      <div class="price-card">
+        <div class="plan-name">Premium</div>
+        <div class="plan-price">$29 <span>/ month</span></div>
+        <div class="plan-desc">Complete career toolkit for serious candidates</div>
+        <hr class="plan-divider"/>
+        <ul class="plan-features">
+          <li><span class="ck">✓</span> Everything in Pro</li>
+          <li><span class="ck">✓</span> LinkedIn profile optimization</li>
+          <li><span class="ck">✓</span> Cover letter generator</li>
+          <li><span class="ck">✓</span> Interview prep questions</li>
+          <li><span class="ck">✓</span> Priority AI support</li>
+          <li><span class="ck">✓</span> Download in PDF + DOCX</li>
+        </ul>
+        <button class="btn-plan btn-plan-outline">Get Premium</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="container">
+    <div class="section-header fade-up">
+      <div class="section-label">FAQ</div>
+      <h2 class="section-title">Questions we hear often</h2>
+      <p class="section-sub">Everything you need to know about ATS systems and resume optimization.</p>
+    </div>
+    <div class="faq-list fade-up">
+      <div class="faq-item">
+        <button class="faq-q">
+          What is an ATS and why does it matter?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">An Applicant Tracking System (ATS) is software used by 99% of Fortune 500 companies to automatically filter resumes before a human ever sees them. If your resume isn't properly formatted or lacks the right keywords, it gets rejected automatically — regardless of your qualifications.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">
+          Which file formats can I upload?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">We accept PDF, DOCX, DOC, and TXT files up to 5MB. We recommend uploading a PDF for the most accurate formatting analysis. Google Docs can be exported to PDF directly from the File menu.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">
+          Is my resume data kept private?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">Yes. Your resume is analyzed securely, never shared with third parties, and deleted from our servers within 24 hours of your session. We are fully GDPR-compliant. You can also request immediate deletion at any time from your account settings.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">
+          How accurate is the ATS score?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">Our model was trained on 500,000+ real job applications and validated against 12 major ATS platforms. In internal testing, resumes that scored 80+ had a 94% pass-through rate on real ATS systems. No tool is 100% accurate, but ours is among the best-validated available.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">
+          Can I check my resume against a specific job description?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">Yes — on Pro and Premium plans you can paste any job posting and our AI will cross-reference it with your resume, showing exactly which required and preferred skills you're missing and how to incorporate them naturally.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">
+          Do I need to create an account to get started?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">The Free plan lets you run two checks without an account. To save your reports and access Pro or Premium features, you'll need to create a free account with just an email address — no credit card required.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-inner">
+      <div class="fade-up">
+        <div class="section-label">Contact</div>
+        <h2 style="font-family:var(--font-display); font-size:clamp(1.7rem,3vw,2.2rem); font-weight:700; color:var(--gray-900); line-height:1.25; margin-bottom:1rem;">
+          Get in touch
+        </h2>
+        <p style="font-size:.95rem; color:var(--gray-500); line-height:1.7; margin-bottom:2rem;">
+          Have a question, need enterprise pricing, or want to give feedback? Our team typically responds within 2 business hours.
+        </p>
+        <div class="contact-detail">
+          <div class="cd-icon">✉</div>
+          <span>hello@resumeai.com</span>
+        </div>
+        <div class="contact-detail">
+          <div class="cd-icon">💬</div>
+          <span>Live chat available Mon–Fri, 9am–6pm GMT</span>
+        </div>
+        <div class="contact-detail">
+          <div class="cd-icon">📞</div>
+          <span>+1 (888) 555-0199</span>
+        </div>
+        <div class="social-links">
+          <a href="#" class="social-btn" title="Twitter/X">✕</a>
+          <a href="#" class="social-btn" title="LinkedIn">in</a>
+          <a href="#" class="social-btn" title="Instagram">◉</a>
+          <a href="#" class="social-btn" title="GitHub">⌥</a>
+        </div>
+      </div>
+      <div class="contact-form fade-up">
+        <div class="form-row">
+          <div class="form-group">
+            <label>First name</label>
+            <input type="text" placeholder="Diya" />
+          </div>
+          <div class="form-group">
+            <label>Last name</label>
+            <input type="text" placeholder="Al-Hassan" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email address</label>
+          <input type="email" placeholder="you@example.com" />
+        </div>
+        <div class="form-group">
+          <label>Subject</label>
+          <select>
+            <option>General enquiry</option>
+            <option>Technical support</option>
+            <option>Enterprise pricing</option>
+            <option>Feedback</option>
+            <option>Partnership</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea placeholder="Tell us how we can help..."></textarea>
+        </div>
+        <button class="btn-submit" onclick="this.textContent='✓ Message sent!'; this.style.background='linear-gradient(135deg,#059669,#10B981)';">
+          Send Message
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#" class="nav-logo" style="color:white;">
+          <div class="logo-dot">✦</div>
+          ResumeAI
+        </a>
+        <p>AI-powered resume optimization that helps job seekers land more interviews. Trusted by 50,000+ professionals worldwide.</p>
+        <div class="social-links" style="margin-top:1.25rem;">
+          <a href="#" class="social-btn" style="background:rgba(255,255,255,.1); color:var(--gray-300);">✕</a>
+          <a href="#" class="social-btn" style="background:rgba(255,255,255,.1); color:var(--gray-300);">in</a>
+          <a href="#" class="social-btn" style="background:rgba(255,255,255,.1); color:var(--gray-300);">◉</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <ul>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#how">How It Works</a></li>
+          <li><a href="#dashboard">Sample Report</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#">Changelog</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="#">Resume Guide</a></li>
+          <li><a href="#">ATS Guide</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Templates</a></li>
+          <li><a href="#">API Docs</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 ResumeAI. All rights reserved.</span>
+      <span>Made with ♥ for job seekers everywhere</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Hamburger menu
+  const hamburger = document.getElementById('hamburger');
+  const navLinks = document.getElementById('navLinks');
+  hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-q').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.parentElement;
+      const wasOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!wasOpen) item.classList.add('open');
+    });
+  });
+
+  // Scroll animations
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+
+  // Animate progress bars on scroll
+  const barObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.querySelectorAll('.metric-bar, .ai-fill').forEach(b => {
+          const w = b.style.width; b.style.width = '0'; setTimeout(() => b.style.width = w, 100);
+        });
+        barObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.3 });
+  document.querySelectorAll('#hero .hero-card, #dashboard').forEach(el => barObs.observe(el));
+</script>
+</body>
+</html>
